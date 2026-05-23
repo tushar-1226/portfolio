@@ -19,13 +19,13 @@
 
 .timeline {
     position: relative;
-    padding-left: 2rem;
+    padding-left: 11rem;
 }
 
 .timeline::before {
     content: '';
     position: absolute;
-    left: 0;
+    left: 11rem;
     top: 0;
     bottom: 0;
     width: 2px;
@@ -40,13 +40,14 @@
 
 .year {
     position: absolute;
-    left: -2rem;
+    left: -11rem;
     top: 0;
-    transform: translateX(-100%);
+    width: 9rem;
     font-size: var(--font-size-lg);
     font-weight: 600;
     color: var(--text-tertiary);
-    white-space: nowrap;
+    line-height: 1.35;
+    text-align: right;
 }
 
 .iconContainer {
@@ -70,6 +71,7 @@
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     transition: all var(--transition-base);
+    overflow-wrap: anywhere;
 }
 
 .content:hover {
@@ -102,11 +104,17 @@
         padding-left: 1rem;
     }
 
+    .timeline::before {
+        left: 1rem;
+    }
+
     .year {
         position: static;
         transform: none;
+        width: auto;
         margin-bottom: 0.5rem;
         display: block;
+        text-align: left;
     }
 
     .timelineItem {

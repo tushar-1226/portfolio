@@ -8,13 +8,13 @@ import { fadeInUp } from '@/utils/animations';
 import styles from './Gallery.module.css';
 
 const photos = [
-    { id: 1, src: '/gallery/photo1.jpg', alt: 'Dark Artistic Still Life' },
-    { id: 2, src: '/gallery/photo2.jpg', alt: 'Lightning Storm Road' },
-    { id: 3, src: '/gallery/photo3.jpg', alt: 'Misty Forest Road' },
-    { id: 4, src: '/gallery/photo4.jpg', alt: 'Moonlit Canyon Night' },
-    { id: 5, src: '/gallery/photo5.jpg', alt: 'Dark Mountain Valley' },
-    { id: 6, src: '/gallery/photo6.jpg', alt: 'Blood Moon Reflection' },
-    { id: 7, src: '/gallery/photo7.jpg', alt: 'Abstract Dark Spheres' },
+    { id: 1, src: '/gallery/1.jpg', alt: '1' },
+    { id: 2, src: '/gallery/2.jpg', alt: '2' },
+    { id: 3, src: '/gallery/3.jpg', alt: '3' },
+    { id: 4, src: '/gallery/4.jpg', alt: '4' },
+    { id: 5, src: '/gallery/5.jpg', alt: '5' },
+    { id: 6, src: '/gallery/6.jpg', alt: '6' },
+    { id: 7, src: '/gallery/7.jpg', alt: '7' },
 ];
 
 export default function Gallery() {

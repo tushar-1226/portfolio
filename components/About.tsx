@@ -1,34 +1,18 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, fadeInLeft, fadeInRight } from '@/utils/animations';
-import AnimatedCounter from './AnimatedCounter';
 import styles from './About.module.css';
 
 export default function About() {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
-
     return (
-        <section id="about" className={styles.about} ref={ref}>
+        <section id="about" className={styles.about}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <h2 className={styles.title}>
                     About Me
-                </motion.h2>
+                </h2>
 
                 <div className={styles.content}>
-                    <motion.div
-                        className={styles.imageContainer}
-                        variants={fadeInRight}
-                        initial="hidden"
-                        animate={isVisible ? 'visible' : 'hidden'}
-                    >
+                    <div className={styles.imageContainer}>
                         <Image
                             src="/profile.jpg"
                             alt="Tushar Kumar - Python Backend Engineer"
@@ -40,14 +24,9 @@ export default function About() {
                             placeholder="blur"
                             blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxAQHw/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
                         />
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        className={styles.text}
-                        variants={fadeInLeft}
-                        initial="hidden"
-                        animate={isVisible ? 'visible' : 'hidden'}
-                    >
+                    <div className={styles.text}>
                         <p className={styles.paragraph}>
                             I am a passionate Python developer with a strong focus on building robust, efficient, and scalable software solutions. With a keen eye for clean architecture and maintainable code, I transform complex ideas into reliable applications using Python and its modern ecosystems.
                         </p>
@@ -60,19 +39,19 @@ export default function About() {
 
                         <div className={styles.stats}>
                             <div className={styles.stat}>
-                                <h3><AnimatedCounter end={1} suffix="+" /></h3>
+                                <h3>1+</h3>
                                 <p>Years Experience</p>
                             </div>
                             <div className={styles.stat}>
-                                <h3><AnimatedCounter end={5} suffix="+" /></h3>
+                                <h3>5+</h3>
                                 <p>Projects Completed</p>
                             </div>
                             <div className={styles.stat}>
-                                <h3><AnimatedCounter end={10} suffix="+" /></h3>
+                                <h3>10+</h3>
                                 <p>Happy Clients</p>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

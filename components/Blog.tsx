@@ -1,9 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, staggerContainer, staggerItem } from '@/utils/animations';
 import { HiDocument, HiExternalLink } from 'react-icons/hi';
 import styles from './Blog.module.css';
 import { BlogPost } from '@/lib/blog';
@@ -13,46 +10,21 @@ interface BlogProps {
 }
 
 export default function Blog({ posts }: BlogProps) {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-
     return (
-        <section id="blog" className={styles.blog} ref={ref}>
+        <section id="blog" className={styles.blog}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <h2 className={styles.title}>
                     Blog &amp; Research
-                </motion.h2>
+                </h2>
 
-                <motion.p
-                    className={styles.subtitle}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <p className={styles.subtitle}>
                     Thoughts, tutorials, and research papers
-                </motion.p>
+                </p>
 
-                <motion.div
-                    className={styles.notesGrid}
-                    variants={staggerContainer}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <div className={styles.notesGrid}>
                     {posts.map((post) => (
                         <Link key={post.slug} href={`/blog/${post.slug}`}>
-                            <motion.div
-                                className={`${styles.note} ${styles[post.color]}`}
-                                variants={staggerItem}
-                                whileHover={{
-                                    rotate: Math.random() * 4 - 2,
-                                    scale: 1.05,
-                                    y: -8
-                                }}
-                            >
+                            <div className={`${styles.note} ${styles[post.color]}`}>
                                 <div className={styles.notePin}></div>
                                 <div className={styles.noteHeader}>
                                     <HiDocument size={20} />
@@ -65,10 +37,10 @@ export default function Blog({ posts }: BlogProps) {
                                     <HiExternalLink size={16} />
                                     <span>Read More</span>
                                 </div>
-                            </motion.div>
+                            </div>
                         </Link>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </section>
     );

@@ -58,22 +58,9 @@
 
 .logoIcon {
     color: var(--accent-primary);
-    animation: sparkle 2s ease-in-out infinite;
 }
 
-@keyframes sparkle {
 
-    0%,
-    100% {
-        transform: scale(1) rotate(0deg);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.2) rotate(180deg);
-        opacity: 0.8;
-    }
-}
 
 /* Desktop Navigation */
 .navList {
@@ -163,12 +150,7 @@
 }
 
 .ctaPrimary:hover {
-    transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
-}
-
-.ctaPrimary:active {
-    transform: translateY(0);
 }
 
 /* Scrolled Navbar (Pill Style) */

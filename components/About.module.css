@@ -38,9 +38,6 @@
     transition: transform var(--transition-base);
 }
 
-.profileImage:hover {
-    transform: scale(1.02);
-}
 
 .text {
     color: var(--text-secondary);

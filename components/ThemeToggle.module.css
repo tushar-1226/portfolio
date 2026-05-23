@@ -16,7 +16,6 @@
 .themeToggle:hover {
     background-color: var(--bg-tertiary);
     border-color: var(--text-secondary);
-    transform: scale(1.05);
 }
 
 .icon {

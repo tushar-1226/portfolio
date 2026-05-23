@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { HiHome, HiArrowLeft } from 'react-icons/hi';
 import styles from './not-found.module.css';
@@ -8,45 +7,20 @@ import styles from './not-found.module.css';
 export default function NotFound() {
     return (
         <div className={styles.container}>
-            <motion.div
-                className={styles.content}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-            >
-                <motion.h1
-                    className={styles.title}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 }}
-                >
+            <div className={styles.content}>
+                <h1 className={styles.title}>
                     Arey Shitt!
-                </motion.h1>
+                </h1>
 
-                <motion.h2
-                    className={styles.subtitle}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                >
+                <h2 className={styles.subtitle}>
                     Abhi bnaya nhi h maine sorry!
-                </motion.h2>
+                </h2>
 
-                <motion.p
-                    className={styles.description}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.4 }}
-                >
+                <p className={styles.description}>
                     Bhai kaam boht hai im sorry, lekin jaldi se bnaaungaa
-                </motion.p>
+                </p>
 
-                <motion.div
-                    className={styles.buttons}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                >
+                <div className={styles.buttons}>
                     <Link href="/" className={styles.homeButton}>
                         <HiHome size={20} />
                         <span>Go Home</span>
@@ -56,23 +30,12 @@ export default function NotFound() {
                         <HiArrowLeft size={20} />
                         <span>Go Back</span>
                     </button>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    className={styles.glitch}
-                    animate={{
-                        opacity: [0.3, 0.5, 0.3],
-                        scale: [1, 1.02, 1],
-                    }}
-                    transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        repeatType: 'reverse',
-                    }}
-                >
+                <div className={styles.glitch}>
                     404
-                </motion.div>
-            </motion.div>
+                </div>
+            </div>
         </div>
     );
 }

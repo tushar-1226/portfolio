@@ -1,9 +1,6 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, fadeInLeft, fadeInRight } from '@/utils/animations';
 import { HiMail, HiLocationMarker } from 'react-icons/hi';
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
@@ -12,7 +9,6 @@ import styles from './Contact.module.css';
 type ContactMethod = 'email' | 'whatsapp';
 
 export default function Contact() {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
     const [contactMethod, setContactMethod] = useState<ContactMethod>('email');
     const [formData, setFormData] = useState({
         name: '',
@@ -51,7 +47,6 @@ export default function Contact() {
             }
 
             // Email submission - Try backend first, then fall back to Next.js API
-            // Only try backend in development
             let response = null;
 
             if (process.env.NODE_ENV === 'development') {
@@ -100,25 +95,14 @@ export default function Contact() {
     };
 
     return (
-        <section id="contact" className={styles.contact} ref={ref}>
-            {/* Removed duplicate SpaceBackground - rendered globally */}
+        <section id="contact" className={styles.contact}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <h2 className={styles.title}>
                     Get In Touch
-                </motion.h2>
+                </h2>
 
                 <div className={styles.content}>
-                    <motion.div
-                        className={styles.info}
-                        variants={fadeInLeft}
-                        initial="hidden"
-                        animate={isVisible ? 'visible' : 'hidden'}
-                    >
+                    <div className={styles.info}>
                         <h3 className={styles.infoTitle}>Let's Connect</h3>
                         <p className={styles.infoText}>
                             I'm always open to new opportunities, collaborations, and
@@ -162,15 +146,9 @@ export default function Contact() {
                                 <FaXTwitter size={24} />
                             </a>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.form
-                        className={styles.form}
-                        variants={fadeInRight}
-                        initial="hidden"
-                        animate={isVisible ? 'visible' : 'hidden'}
-                        onSubmit={handleSubmit}
-                    >
+                    <form className={styles.form} onSubmit={handleSubmit}>
                         {/* Contact Method Toggle */}
                         <div className={styles.toggleContainer}>
                             <button
@@ -256,42 +234,32 @@ export default function Contact() {
                             />
                         </div>
 
-                        <motion.button
+                        <button
                             type="submit"
                             className={styles.submitButton}
-                            whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                            whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                             disabled={isSubmitting}
                         >
                             {isSubmitting
                                 ? (contactMethod === 'whatsapp' ? 'Opening WhatsApp...' : 'Sending...')
                                 : (contactMethod === 'whatsapp' ? 'Continue to WhatsApp' : 'Send Message')
                             }
-                        </motion.button>
+                        </button>
 
                         {submitStatus === 'success' && (
-                            <motion.p
-                                className={styles.successMessage}
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                            >
+                            <p className={styles.successMessage}>
                                 ✓ {contactMethod === 'whatsapp'
                                     ? 'WhatsApp opened! Continue the conversation there.'
                                     : "Message sent successfully! I'll get back to you soon."}
-                            </motion.p>
+                            </p>
                         )}
                         {submitStatus === 'error' && (
-                            <motion.p
-                                className={styles.errorMessage}
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                            >
+                            <p className={styles.errorMessage}>
                                 ✗ Failed to send. Please {contactMethod === 'whatsapp'
                                     ? 'contact via WhatsApp at +91 7668839824'
                                     : 'email rockeytushar17@gmail.com directly'}.
-                            </motion.p>
+                            </p>
                         )}
-                    </motion.form>
+                    </form>
                 </div>
             </div>
         </section>

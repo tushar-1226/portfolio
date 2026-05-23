@@ -1,9 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, staggerContainer, staggerItem } from '@/utils/animations';
 import { HiExternalLink, HiCode, HiStar, HiCloud } from 'react-icons/hi';
 import type { ComponentType } from 'react';
 import {
@@ -159,7 +156,6 @@ const projects = [
 ];
 
 export default function Projects() {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
     const [activeFilter, setActiveFilter] = useState('All');
 
     const filters = ['All', 'AI/ML', 'Web Development', 'Python'];
@@ -174,24 +170,14 @@ export default function Projects() {
     };
 
     return (
-        <section id="projects" className={styles.projects} ref={ref}>
+        <section id="projects" className={styles.projects}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <h2 className={styles.title}>
                     Featured Projects
-                </motion.h2>
+                </h2>
 
                 {/* Filter Buttons */}
-                <motion.div
-                    className={styles.filterContainer}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <div className={styles.filterContainer}>
                     {filters.map((filter) => (
                         <button
                             key={filter}
@@ -202,21 +188,14 @@ export default function Projects() {
                             {filter}
                         </button>
                     ))}
-                </motion.div>
+                </div>
 
-                <motion.div
-                    className={styles.grid}
-                    variants={staggerContainer}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <div className={styles.grid}>
                     {filteredProjects.map((project) => (
-                        <motion.div
+                        <div
                             key={project.id}
                             className={`${styles.card} ${project.featured ? styles.featuredCard : ''
                                 }`}
-                            variants={staggerItem}
-                            whileHover={{ y: -8 }}
                         >
                             {project.featured && (
                                 <div className={styles.featuredBadge}>
@@ -232,16 +211,14 @@ export default function Projects() {
                                     {project.tech.map((tech, index) => {
                                         const Icon = getTechIcon(tech);
                                         return (
-                                            <motion.div
+                                            <div
                                                 key={index}
                                                 className={styles.techIcon}
-                                                whileHover={{ scale: 1.2, y: -4 }}
-                                                transition={{ type: 'spring', stiffness: 300 }}
                                                 title={tech}
                                             >
                                                 <Icon size={24} />
                                                 <span className={styles.techTooltip}>{tech}</span>
-                                            </motion.div>
+                                            </div>
                                         );
                                     })}
                                 </div>
@@ -267,9 +244,9 @@ export default function Projects() {
                                     </a>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </section>
     );

@@ -91,7 +91,6 @@
     background-color: rgba(255, 255, 255, 0.9);
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.9);
-    transform: translateY(-3px);
 }
 
 .bottom {
@@ -122,7 +121,6 @@
 }
 
 .backToTop:hover {
-    transform: translateY(-5px);
     box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
     background-color: rgba(255, 255, 255, 0.9);
 }

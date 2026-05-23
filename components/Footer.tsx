@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaHeart } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { HiArrowUp } from 'react-icons/hi';
@@ -77,17 +76,13 @@ export default function Footer() {
                     </p>
                 </div>
 
-                <motion.button
+                <button
                     className={styles.backToTop}
                     onClick={scrollToTop}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
+                    aria-label="Scroll to top"
                 >
                     <HiArrowUp size={20} />
-                </motion.button>
+                </button>
             </div>
         </footer>
     );

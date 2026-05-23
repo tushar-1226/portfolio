@@ -11,7 +11,6 @@ const Testimonials = dynamic(() => import('@/components/Testimonials'));
 const Achievements = dynamic(() => import('@/components/Achievements'));
 const Skills = dynamic(() => import('@/components/Skills'));
 const Blog = dynamic(() => import('@/components/Blog'));
-const Gallery = dynamic(() => import('@/components/Gallery'));
 const Contact = dynamic(() => import('@/components/Contact'));
 const Footer = dynamic(() => import('@/components/Footer'));
 
@@ -33,10 +32,10 @@ export default function Home() {
       <Achievements />
       <Testimonials />
       <Blog posts={posts} />
-      <Gallery />
       <Contact />
       <Footer />
       <BackToTop />
     </main>
   );
 }
+

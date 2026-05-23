@@ -1,152 +1,156 @@
 'use client';
 
-import { useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, staggerContainer, staggerItem } from '@/utils/animations';
-import { HiCode, HiCloud, HiSparkles } from 'react-icons/hi';
-import { FaRobot, FaLaptopCode } from 'react-icons/fa';
 import {
     SiPython,
-    SiOpenai,
-    SiNextdotjs,
-    SiReact,
-    SiPostgresql,
-    SiDjango,
-    SiNodedotjs,
     SiJavascript,
     SiTypescript,
-    SiTailwindcss,
+    SiPostgresql,
     SiHtml5,
-    SiGraphql,
+    SiCss3,
+    SiFastapi,
+    SiDjango,
+    SiFlask,
+    SiReact,
+    SiNextdotjs,
+    SiNodedotjs,
     SiDocker,
-    SiGit,
-    SiGithub,
+    SiNixos,
     SiLinux,
-    SiHuggingface,
+    SiGit,
+    SiRedis,
     SiMongodb,
+    SiOpenai,
+    SiHuggingface
 } from 'react-icons/si';
-import type { ComponentType } from 'react';
+import {
+    HiCode,
+    HiSparkles,
+    HiShieldCheck,
+    HiServer,
+    HiChartBar,
+    HiCurrencyDollar
+} from 'react-icons/hi';
+import { FaRobot, FaBrain, FaNetworkWired, FaAws } from 'react-icons/fa6';
 import styles from './Skills.module.css';
 
-// Tech icon mapping
-const techIcons: Record<string, ComponentType<{ size: number }>> = {
-    'Python': SiPython,
-    'React': SiReact,
-    'Next.js': SiNextdotjs,
-    'JavaScript': SiJavascript,
-    'TypeScript': SiTypescript,
-    'HTML': SiHtml5,
-    'Tailwind CSS': SiTailwindcss,
-    'Node.js': SiNodedotjs,
-    'Django': SiDjango,
-    'PostgreSQL': SiPostgresql,
-    'GraphQL': SiGraphql,
-    'REST APIs': HiCode,
-    'Docker': SiDocker,
-    'Azure': HiCloud,
-    'Git': SiGit,
-    'GitHub': SiGithub,
-    'CI/CD': HiCode,
-    'Linux': SiLinux,
-    'OpenAI': SiOpenai,
-    'LLM': HiSparkles,
-    'Agentic AI': FaRobot,
-    'HuggingFace': SiHuggingface,
-    'Machine Learning': FaLaptopCode,
-    'MongoDB': SiMongodb,
-};
-
+// Exact technical skill categories from the user's list
 const skillCategories = [
     {
-        category: 'Frontend',
+        category: 'Language',
         skills: [
-            'React',
-            'Next.js',
-            'JavaScript',
-            'TypeScript',
-            'HTML',
-            'Tailwind CSS',
-        ],
+            { name: 'Python', icon: SiPython },
+            { name: 'JavaScript', icon: SiJavascript },
+            { name: 'TypeScript', icon: SiTypescript },
+            { name: 'SQL', icon: SiPostgresql },
+            { name: 'HTML', icon: SiHtml5 },
+            { name: 'CSS', icon: SiCss3 }
+        ]
     },
     {
-        category: 'Backend & Databases',
+        category: 'AI / LLM',
         skills: [
-            'Python',
-            'Node.js',
-            'Django',
-            'PostgreSQL',
-            'GraphQL',
-            'REST APIs',
-            'MongoDB',
-        ],
+            { name: 'Agentic AI & Multi-Agent Systems (LangGraph)', icon: FaRobot },
+            { name: 'LangChain', icon: HiSparkles },
+            { name: 'LangFuse', icon: SiHuggingface },
+            { name: 'Anthropic Claude API', icon: SiOpenai },
+            { name: 'LLM Tool-Calling & Structured Output Enforcement', icon: HiCode },
+            { name: 'Prompt Engineering', icon: HiSparkles },
+            { name: 'LLM Pipeline Architecture', icon: FaBrain },
+            { name: 'Embeddings & Semantic Search', icon: FaNetworkWired },
+            { name: 'Advance RAG & Hallucination Mitigation', icon: HiShieldCheck },
+            { name: 'Fine-tuning Concepts (LoRA/PEFT)', icon: SiHuggingface },
+            { name: 'ML Concepts', icon: FaRobot }
+        ]
     },
     {
-        category: 'DevOps & Cloud',
-        skills: ['Docker', 'Azure', 'Git', 'CI/CD', 'Linux', 'GitHub'],
+        category: 'Framework & Libraries',
+        skills: [
+            { name: 'FastAPI', icon: SiFastapi },
+            { name: 'Django', icon: SiDjango },
+            { name: 'Flask', icon: SiFlask },
+            { name: 'React.js', icon: SiReact },
+            { name: 'Next.js', icon: SiNextdotjs },
+            { name: 'Node.js', icon: SiNodedotjs },
+            { name: 'Pydantic', icon: HiCode },
+            { name: 'REST API', icon: HiCode },
+            { name: 'gRPC', icon: HiCode },
+            { name: 'BeautifulSoup4', icon: SiPython }
+        ]
     },
     {
-        category: 'AI & Machine Learning',
-        skills: ['OpenAI', 'LLM', 'Agentic AI', 'HuggingFace', 'Machine Learning'],
+        category: 'Infrastructure & Devops',
+        skills: [
+            { name: 'Docker', icon: SiDocker },
+            { name: 'AWS S3', icon: FaAws },
+            { name: 'NixOS', icon: SiNixos },
+            { name: 'Nix Flakes', icon: SiNixos },
+            { name: 'Linux', icon: SiLinux },
+            { name: 'Git', icon: SiGit }
+        ]
     },
+    {
+        category: 'Database & Vector Stores',
+        skills: [
+            { name: 'PostgreSQL', icon: SiPostgresql },
+            { name: 'Redis', icon: SiRedis },
+            { name: 'MongoDB', icon: SiMongodb },
+            { name: 'pgvector / Pinecone / Qdrant', icon: HiSparkles }
+        ]
+    },
+    {
+        category: 'Security & Architecture',
+        skills: [
+            { name: 'HMAC Authentication', icon: HiShieldCheck },
+            { name: 'PII Hashing', icon: HiShieldCheck },
+            { name: 'Zero-Trust Service Boundaries', icon: HiShieldCheck },
+            { name: 'Chunk Integrity Validation', icon: HiShieldCheck },
+            { name: 'Distributed Microservices', icon: HiServer }
+        ]
+    },
+    {
+        category: 'Observability & Tooling',
+        skills: [
+            { name: 'LangFuse (LLM tracing & evaluation)', icon: HiChartBar },
+            { name: 'LLM Eval Pipelines', icon: HiChartBar },
+            { name: 'Cost Monitoring', icon: HiCurrencyDollar },
+            { name: 'AI Quality Scoring', icon: HiChartBar }
+        ]
+    }
 ];
 
 export default function Skills() {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-
-    // Memoize getTechIcon to prevent recreation on each render
-    const getTechIcon = useMemo(() => (techName: string) => {
-        const Icon = techIcons[techName];
-        return Icon ? Icon : HiCode; // Fallback to code icon
-    }, []);
-
     return (
-        <section id="skills" className={styles.skills} ref={ref}>
-            {/* Removed duplicate SpaceBackground - rendered globally */}
+        <section id="skills" className={styles.skills}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
-                    Skills & Technologies
-                </motion.h2>
+                <h2 className={styles.title}>
+                    Technical Skills
+                </h2>
 
-                <motion.div
-                    className={styles.grid}
-                    variants={staggerContainer}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
-                    {skillCategories.map((category, index) => (
-                        <motion.div
+                <div className={styles.grid}>
+                    {skillCategories.map((cat, index) => (
+                        <div
                             key={index}
                             className={styles.categoryCard}
-                            variants={staggerItem}
                         >
-                            <h3 className={styles.categoryTitle}>{category.category}</h3>
+                            <h3 className={styles.categoryTitle}>{cat.category}</h3>
                             <div className={styles.skillsList}>
-                                {category.skills.map((skill, skillIndex) => {
-                                    const Icon = getTechIcon(skill);
+                                {cat.skills.map((skill, skillIndex) => {
+                                    const Icon = skill.icon;
                                     return (
-                                        <motion.div
+                                        <div
                                             key={skillIndex}
                                             className={styles.skillIcon}
-                                            whileHover={{ scale: 1.15, y: -4 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            transition={{ type: 'spring', stiffness: 300 }}
-                                            title={skill}
+                                            title={skill.name}
                                         >
-                                            <Icon size={28} />
-                                            <span className={styles.skillTooltip}>{skill}</span>
-                                        </motion.div>
+                                            <Icon size={20} className={styles.techLogo} />
+                                            <span className={styles.skillName}>{skill.name}</span>
+                                        </div>
                                     );
                                 })}
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </section>
     );

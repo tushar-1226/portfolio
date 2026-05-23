@@ -1,8 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fadeInUp, staggerContainer, staggerItem } from '@/utils/animations';
 import { HiStar } from 'react-icons/hi';
 import styles from './Testimonials.module.css';
 
@@ -46,41 +43,22 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
-    const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-
     return (
-        <section id="testimonials" className={styles.testimonials} ref={ref}>
+        <section id="testimonials" className={styles.testimonials}>
             <div className={styles.container}>
-                <motion.h2
-                    className={styles.title}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <h2 className={styles.title}>
                     What People Say About Me
-                </motion.h2>
+                </h2>
 
-                <motion.p
-                    className={styles.subtitle}
-                    variants={fadeInUp}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <p className={styles.subtitle}>
                     Testimonials from colleagues and mentors
-                </motion.p>
+                </p>
 
-                <motion.div
-                    className={styles.grid}
-                    variants={staggerContainer}
-                    initial="hidden"
-                    animate={isVisible ? 'visible' : 'hidden'}
-                >
+                <div className={styles.grid}>
                     {testimonials.map((testimonial) => (
-                        <motion.div
+                        <div
                             key={testimonial.id}
                             className={styles.card}
-                            variants={staggerItem}
-                            whileHover={{ y: -8, scale: 1.02 }}
                         >
                             <div className={styles.stars}>
                                 {[...Array(testimonial.rating)].map((_, i) => (
@@ -102,9 +80,9 @@ export default function Testimonials() {
                                     <p className={styles.company}>{testimonial.company}</p>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </section>
     );

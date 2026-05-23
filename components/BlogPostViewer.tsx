@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { HiArrowLeft, HiCalendar, HiClock, HiDocument } from 'react-icons/hi';
 import styles from './BlogPostViewer.module.css';
@@ -18,23 +17,15 @@ export default function BlogPostViewer({ post, children }: BlogPostViewerProps) 
     return (
         <div className={styles.blogPost}>
             <div className={styles.container}>
-                <motion.button
+                <button
                     className={styles.backButton}
                     onClick={() => router.push('/#blog')}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    whileHover={{ x: -5 }}
                 >
                     <HiArrowLeft size={20} />
                     <span>Back to Blog</span>
-                </motion.button>
+                </button>
 
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                >
+                <div className={styles.header}>
                     <div className={styles.metadata}>
                         <span className={`${styles.badge} ${styles[post.color]}`}>
                             <HiDocument size={16} />
@@ -60,27 +51,17 @@ export default function BlogPostViewer({ post, children }: BlogPostViewerProps) 
                             </span>
                         ))}
                     </div>
-                </motion.div>
+                </div>
 
-                <motion.article
-                    className={styles.content}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                >
+                <article className={styles.content}>
                     {children}
-                </motion.article>
+                </article>
 
-                <motion.div
-                    className={styles.footer}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                >
+                <div className={styles.footer}>
                     <button className={styles.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         Back to Top ↑
                     </button>
-                </motion.div>
+                </div>
             </div>
         </div>
     );
