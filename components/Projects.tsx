@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { HiExternalLink, HiCode, HiStar, HiCloud } from 'react-icons/hi';
+import Link from 'next/link';
+import { HiExternalLink, HiCode, HiStar, HiCloud, HiDocumentText } from 'react-icons/hi';
 import type { ComponentType } from 'react';
 import {
     SiPython,
@@ -53,7 +54,19 @@ const techIcons: Record<string, ComponentType<{ size: number }>> = {
     'Flask': SiFlask,
 };
 
-const projects = [
+type Project = {
+    id: number;
+    title: string;
+    description: string;
+    tech: string[];
+    github?: string;
+    demo: string;
+    caseStudy?: string;
+    featured: boolean;
+    category: string[];
+};
+
+const projects: Project[] = [
     {
         id: 0,
         title: 'Alactic AGI',
@@ -61,6 +74,7 @@ const projects = [
             'Enterprise AI dataset creation platform that processes multi-source web content and documents with AI-powered quality analysis, enabling organizations to structure large-scale content with 95%+ accuracy rates.',
         tech: ['Python', 'Azure', 'OpenAI', 'Next.js', 'React'],
         demo: 'https://platform.alactic.io/',
+        caseStudy: 'alactic-agi',
         featured: true,
         category: ['AI/ML', 'Python', 'Web Development'],
     },
@@ -124,6 +138,7 @@ const projects = [
             'A full-stack, multi-tenant CRM system enabling businesses to manage leads, emails, and sales pipelines from a single dashboard. Features Meta Lead Ads integration, OAuth, and AI-powered capabilities.',
         tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OpenAI', 'Docker'],
         demo: 'https://crm.alactic.io/login',
+        caseStudy: 'alactic-crm',
         featured: true,
         category: ['Web Development', 'AI/ML'],
     },
@@ -134,7 +149,8 @@ const projects = [
             'AI-powered chatbot for a chiropractic clinic using a custom fine-tuned GPT-4 model. Features offline fallback, conversation history, MongoDB persistence, and data processing pipelines for model training.',
         tech: ['FastAPI', 'OpenAI', 'MongoDB', 'Python', 'JavaScript', 'HTML5', 'CSS3', 'Pandas'],
         demo: 'https://hakeemproduction.alactic.io/',
-        featured: false,
+        caseStudy: 'hakeem-chatbot',
+        featured: true,
         category: ['Web Development', 'AI/ML', 'Python'],
     },
     {
@@ -219,6 +235,15 @@ export default function Projects() {
                                 </div>
 
                                 <div className={styles.links}>
+                                    {project.caseStudy && (
+                                        <Link
+                                            href={`/projects/${project.caseStudy}`}
+                                            className={`${styles.link} ${styles.caseStudyLink}`}
+                                        >
+                                            <HiDocumentText size={20} />
+                                            Case study
+                                        </Link>
+                                    )}
                                     {project.github && (
                                         <a
                                             href={project.github}

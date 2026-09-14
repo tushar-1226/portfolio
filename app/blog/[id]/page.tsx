@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Image from 'next/image';
+import type { Metadata } from 'next';
+import { siteUrl } from '@/lib/site';
 
 function MarkdownImage({
     src,
@@ -45,11 +47,38 @@ function MarkdownImage({
     );
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     const posts = getSortedPostsData();
     return posts.map((post) => ({
         id: post.slug,
     }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+    const { id } = await params;
+    const post = getPostData(id);
+    if (!post) return {};
+
+    const url = `${siteUrl}/blog/${post.slug}`;
+    return {
+        title: post.title,
+        description: post.description,
+        alternates: { canonical: url },
+        openGraph: {
+            type: 'article',
+            url,
+            title: post.title,
+            description: post.description,
+            publishedTime: post.publishedAt,
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: post.title,
+            description: post.description,
+        },
+    };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ id: string }> }) {

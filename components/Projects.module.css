@@ -293,3 +293,14 @@
         font-size: var(--font-size-sm);
     }
 }
+.caseStudyLink {
+    background-color: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.caseStudyLink:hover {
+    background-color: var(--text-secondary);
+    border-color: var(--text-secondary);
+    color: var(--bg-primary);
+}

@@ -1,5 +1,6 @@
 import { getSortedPostsData } from '@/lib/blog';
 import { siteUrl } from '@/lib/site';
+import { caseStudies } from '@/lib/caseStudies';
 
 export default function sitemap() {
     const posts = getSortedPostsData();
@@ -35,6 +36,13 @@ export default function sitemap() {
             changeFrequency: 'monthly' as const,
             priority: 0.6,
         },
+        // Project case studies
+        ...caseStudies.map((study) => ({
+            url: `${siteUrl}/projects/${study.slug}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+        })),
         // Individual blog posts
         ...posts.map((post) => ({
             url: `${siteUrl}/blog/${post.slug}`,
