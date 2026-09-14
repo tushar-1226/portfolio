@@ -1,14 +1,16 @@
+import { siteName, siteUrl, socialLinks } from '@/lib/site';
+
 export default function StructuredData() {
     const structuredData = {
         '@context': 'https://schema.org',
         '@type': 'Person',
-        name: 'Tushar Kumar',
-        url: 'https://yourportfolio.com',
-        image: 'https://yourportfolio.com/profile.jpg',
+        name: siteName,
+        url: siteUrl,
+        image: `${siteUrl}/profile.jpg`,
         sameAs: [
-            'https://github.com/tusharrockey',
-            'https://linkedin.com/in/tushar-kumar',
-            'https://twitter.com/the_name_Tushar',
+            socialLinks.github,
+            socialLinks.linkedin,
+            socialLinks.x,
         ],
         jobTitle: 'Python Backend Engineer',
         worksFor: {

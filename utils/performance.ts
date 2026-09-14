@@ -3,14 +3,14 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 /**
  * Throttle function to limit execution frequency
  */
-export function throttle<T extends (...args: any[]) => any>(
+export function throttle<T extends (...args: never[]) => unknown>(
     func: T,
     limit: number
 ): (...args: Parameters<T>) => void {
     let inThrottle: boolean;
-    return function (this: any, ...args: Parameters<T>) {
+    return (...args: Parameters<T>) => {
         if (!inThrottle) {
-            func.apply(this, args);
+            func(...args);
             inThrottle = true;
             setTimeout(() => (inThrottle = false), limit);
         }
@@ -20,14 +20,14 @@ export function throttle<T extends (...args: any[]) => any>(
 /**
  * Debounce function to delay execution until after a pause
  */
-export function debounce<T extends (...args: any[]) => any>(
+export function debounce<T extends (...args: never[]) => unknown>(
     func: T,
     delay: number
 ): (...args: Parameters<T>) => void {
-    let timeoutId: NodeJS.Timeout;
-    return function (this: any, ...args: Parameters<T>) {
+    let timeoutId: ReturnType<typeof setTimeout>;
+    return (...args: Parameters<T>) => {
         clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => func.apply(this, args), delay);
+        timeoutId = setTimeout(() => func(...args), delay);
     };
 }
 

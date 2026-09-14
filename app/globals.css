@@ -105,6 +105,7 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -184,6 +185,11 @@ button {
   border: none;
   background: none;
   transition: all var(--transition-base);
+}
+
+:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
 }
 
 /* Container */

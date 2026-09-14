@@ -64,13 +64,14 @@ export default function Navbar() {
                     <div className={styles.container}>
                         {/* Left Section - Logo & Navigation */}
                         <div className={styles.leftSection}>
-                            <div
+                            <button
+                                type="button"
                                 className={styles.logo}
                                 onClick={() => handleNavClick('hero')}
                             >
                                 <span className={styles.logoText}>Portfolio</span>
                                 <HiSparkles className={styles.logoIcon} />
-                            </div>
+                            </button>
 
                             {/* Desktop Navigation Links */}
                             <ul className={styles.navList}>
@@ -105,6 +106,8 @@ export default function Navbar() {
                             className={styles.mobileMenuButton}
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             aria-label="Toggle menu"
+                            aria-expanded={isMobileMenuOpen}
+                            aria-controls="mobile-navigation"
                         >
                             {isMobileMenuOpen ? <HiX size={24} /> : <HiMenu size={24} />}
                         </button>
@@ -135,7 +138,7 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && !isScrolled && (
-                <div className={styles.mobileMenu}>
+                <div className={styles.mobileMenu} id="mobile-navigation">
                     <ul className={styles.mobileNavList}>
                         {navItems.map((item) => (
                             <li key={item.id}>

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yourportfolio.com/sitemap.xml
+Sitemap: https://tusharonline.in/sitemap.xml
 
 # Disallow admin or private routes if any
 # User-agent: *

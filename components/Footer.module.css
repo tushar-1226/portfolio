@@ -89,7 +89,7 @@
 
 .socialLink:hover {
     background-color: rgba(255, 255, 255, 0.9);
-    color: #ffffff;
+    color: var(--bg-primary);
     border-color: rgba(255, 255, 255, 0.9);
 }
 
@@ -100,29 +100,6 @@
 .copyright {
     font-size: var(--font-size-sm);
     color: var(--text-tertiary);
-}
-
-.backToTop {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 3rem;
-    height: 3rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--text-primary);
-    color: var(--bg-primary);
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    transition: all var(--transition-base);
-    z-index: 999;
-}
-
-.backToTop:hover {
-    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
-    background-color: rgba(255, 255, 255, 0.9);
 }
 
 
@@ -165,13 +142,6 @@
         height: 2.25rem;
     }
 
-    .backToTop {
-        width: 2.75rem;
-        height: 2.75rem;
-        bottom: 1rem;
-        right: 1rem;
-    }
-
     .copyright {
         font-size: var(--font-size-xs);
     }
@@ -188,8 +158,4 @@
         grid-column: 1 / -1;
     }
 
-    .backToTop {
-        bottom: 1.5rem;
-        right: 1.5rem;
-    }
 }

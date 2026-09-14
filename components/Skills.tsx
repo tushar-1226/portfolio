@@ -57,7 +57,7 @@ const skillCategories = [
             { name: 'Prompt Engineering', icon: HiSparkles },
             { name: 'LLM Pipeline Architecture', icon: FaBrain },
             { name: 'Embeddings & Semantic Search', icon: FaNetworkWired },
-            { name: 'Advance RAG & Hallucination Mitigation', icon: HiShieldCheck },
+            { name: 'Advanced RAG & Hallucination Mitigation', icon: HiShieldCheck },
             { name: 'Fine-tuning Concepts (LoRA/PEFT)', icon: SiHuggingface },
             { name: 'ML Concepts', icon: FaRobot }
         ]
@@ -78,7 +78,7 @@ const skillCategories = [
         ]
     },
     {
-        category: 'Infrastructure & Devops',
+        category: 'Infrastructure & DevOps',
         skills: [
             { name: 'Docker', icon: SiDocker },
             { name: 'AWS S3', icon: FaAws },

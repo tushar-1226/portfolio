@@ -2,9 +2,8 @@
 
 import { FaGithub, FaLinkedin, FaHeart } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { HiArrowUp } from 'react-icons/hi';
-import { scrollToTop } from '@/utils/smoothScroll';
 import styles from './Footer.module.css';
+import { socialLinks } from '@/lib/site';
 
 export default function Footer() {
     return (
@@ -43,26 +42,29 @@ export default function Footer() {
                         <h4 className={styles.socialsTitle}>Connect</h4>
                         <div className={styles.socialLinks}>
                             <a
-                                href="https://github.com/tushar-1226"
+                                href={socialLinks.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on GitHub"
                             >
                                 <FaGithub size={20} />
                             </a>
                             <a
-                                href="https://www.linkedin.com/in/tushar-kumar-79632b335?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                                href={socialLinks.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on LinkedIn"
                             >
                                 <FaLinkedin size={20} />
                             </a>
                             <a
-                                href="https://x.com/the_name_Tushar"
+                                href={socialLinks.x}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on X"
                             >
                                 <FaXTwitter size={20} />
                             </a>
@@ -76,13 +78,6 @@ export default function Footer() {
                     </p>
                 </div>
 
-                <button
-                    className={styles.backToTop}
-                    onClick={scrollToTop}
-                    aria-label="Scroll to top"
-                >
-                    <HiArrowUp size={20} />
-                </button>
             </div>
         </footer>
     );

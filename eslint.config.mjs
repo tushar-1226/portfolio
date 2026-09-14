@@ -11,6 +11,8 @@ export default [
       'dist/**',
       'node_modules/**',
       '.git/**',
+      'backend/venv/**',
+      'next-env.d.ts',
     ],
   },
   js.configs.recommended,

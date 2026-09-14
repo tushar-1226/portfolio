@@ -47,8 +47,8 @@ export default function About() {
                                 <p>Projects Completed</p>
                             </div>
                             <div className={styles.stat}>
-                                <h3>10+</h3>
-                                <p>Happy Clients</p>
+                                <h3>AI + Backend</h3>
+                                <p>Production-focused work</p>
                             </div>
                         </div>
                     </div>

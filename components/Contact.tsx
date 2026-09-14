@@ -5,6 +5,7 @@ import { HiMail, HiLocationMarker } from 'react-icons/hi';
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import styles from './Contact.module.css';
+import { contactEmail, socialLinks } from '@/lib/site';
 
 type ContactMethod = 'email' | 'whatsapp';
 
@@ -19,7 +20,6 @@ export default function Contact() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-    // Memoize handlers for better performance
     const handleChange = useCallback((
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
@@ -46,36 +46,17 @@ export default function Contact() {
                 return;
             }
 
-            // Email submission - Try backend first, then fall back to Next.js API
-            let response = null;
-
-            if (process.env.NODE_ENV === 'development') {
-                response = await fetch('http://localhost:5000/api/contact', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        ...formData,
-                        method: contactMethod,
-                    }),
-                }).catch(() => null);
-            }
-
-            // If backend is not available or in production, use Next.js API
-            if (!response) {
-                const apiUrl = '/api/contact';
-                response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        ...formData,
-                        method: contactMethod,
-                    }),
-                });
-            }
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ...formData,
+                    method: contactMethod,
+                    website: '',
+                }),
+            });
 
             if (response && response.ok) {
                 setSubmitStatus('success');
@@ -112,7 +93,7 @@ export default function Contact() {
                         <div className={styles.contactDetails}>
                             <div className={styles.contactItem}>
                                 <HiMail size={24} />
-                                <span>rockeytushar17@gmail.com</span>
+                                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                             </div>
                             <div className={styles.contactItem}>
                                 <HiLocationMarker size={24} />
@@ -122,26 +103,29 @@ export default function Contact() {
 
                         <div className={styles.socials}>
                             <a
-                                href="https://github.com/tushar-1226"
+                                href={socialLinks.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on GitHub"
                             >
                                 <FaGithub size={24} />
                             </a>
                             <a
-                                href="https://www.linkedin.com/in/tushar-kumar-79632b335?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                                href={socialLinks.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on LinkedIn"
                             >
                                 <FaLinkedin size={24} />
                             </a>
                             <a
-                                href="https://x.com/the_name_Tushar"
+                                href={socialLinks.x}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
+                                aria-label="Tushar Kumar on X"
                             >
                                 <FaXTwitter size={24} />
                             </a>
@@ -182,6 +166,7 @@ export default function Contact() {
                                 required
                                 className={styles.input}
                                 placeholder="Your name"
+                                maxLength={100}
                             />
                         </div>
 
@@ -198,7 +183,8 @@ export default function Contact() {
                                     onChange={handleChange}
                                     required
                                     className={styles.input}
-                                    placeholder="your.email@example.com"
+                                placeholder="your.email@example.com"
+                                maxLength={254}
                                 />
                             </div>
                         ) : (
@@ -213,7 +199,8 @@ export default function Contact() {
                                     value={formData.phone}
                                     onChange={handleChange}
                                     className={styles.input}
-                                    placeholder="+91 1234567890"
+                                placeholder="+91 1234567890"
+                                maxLength={40}
                                 />
                             </div>
                         )}
@@ -231,6 +218,7 @@ export default function Contact() {
                                 rows={5}
                                 className={styles.textarea}
                                 placeholder="Your message..."
+                                maxLength={5000}
                             />
                         </div>
 
@@ -246,17 +234,17 @@ export default function Contact() {
                         </button>
 
                         {submitStatus === 'success' && (
-                            <p className={styles.successMessage}>
+                            <p className={styles.successMessage} role="status" aria-live="polite">
                                 ✓ {contactMethod === 'whatsapp'
                                     ? 'WhatsApp opened! Continue the conversation there.'
                                     : "Message sent successfully! I'll get back to you soon."}
                             </p>
                         )}
                         {submitStatus === 'error' && (
-                            <p className={styles.errorMessage}>
+                            <p className={styles.errorMessage} role="alert">
                                 ✗ Failed to send. Please {contactMethod === 'whatsapp'
                                     ? 'contact via WhatsApp at +91 7668839824'
-                                    : 'email rockeytushar17@gmail.com directly'}.
+                                    : `email ${contactEmail} directly`}.
                             </p>
                         )}
                     </form>

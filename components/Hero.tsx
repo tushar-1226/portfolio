@@ -24,14 +24,12 @@ export default function Hero() {
                 {/* Glassmorphic Panel */}
                 <div className={styles.glassPanel}>
                     {/* Small intro text */}
-                    <h1 className={styles.title}>
+                    <p className={styles.title}>
                         Hello, I'm
-                    </h1>
+                    </p>
 
                     {/* Main name */}
-                    <h2 className={styles.name}>
-                        Tushar
-                    </h2>
+                    <h1 className={styles.name}>Tushar Kumar</h1>
 
                     {/* Subtitle */}
                     <p className={styles.subtitle}>

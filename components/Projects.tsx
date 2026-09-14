@@ -60,7 +60,6 @@ const projects = [
         description:
             'Enterprise AI dataset creation platform that processes multi-source web content and documents with AI-powered quality analysis, enabling organizations to structure large-scale content with 95%+ accuracy rates.',
         tech: ['Python', 'Azure', 'OpenAI', 'Next.js', 'React'],
-        github: '#',
         demo: 'https://platform.alactic.io/',
         featured: true,
         category: ['AI/ML', 'Python', 'Web Development'],
@@ -93,7 +92,6 @@ const projects = [
         description:
             'A realtime integrated Chat-bot for the Cyson company on Wordpress website with custom plugin.',
         tech: ['Next.js', 'Python', 'MongoDB', 'Javascript'],
-        github: 'https://www.cyson.in',
         demo: 'https://cysonproduction.alactic.io',
         featured: false,
         category: ['Web Development', 'AI/ML'],
@@ -104,7 +102,6 @@ const projects = [
         description:
             'A realtime integrated Chat-bot for the True Asset company on Wordpress website with custom plugin.',
         tech: ['Next.js', 'Python', 'MongoDB', 'Javascript'],
-        github: 'https://www.trueasset.com',
         demo: 'https://trueassetsproduction.alactic.io/',
         featured: false,
         category: ['Web Development', 'AI/ML'],
@@ -126,7 +123,6 @@ const projects = [
         description:
             'A full-stack, multi-tenant CRM system enabling businesses to manage leads, emails, and sales pipelines from a single dashboard. Features Meta Lead Ads integration, OAuth, and AI-powered capabilities.',
         tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OpenAI', 'Docker'],
-        github: '#',
         demo: 'https://crm.alactic.io/login',
         featured: true,
         category: ['Web Development', 'AI/ML'],
@@ -137,7 +133,6 @@ const projects = [
         description:
             'AI-powered chatbot for a chiropractic clinic using a custom fine-tuned GPT-4 model. Features offline fallback, conversation history, MongoDB persistence, and data processing pipelines for model training.',
         tech: ['FastAPI', 'OpenAI', 'MongoDB', 'Python', 'JavaScript', 'HTML5', 'CSS3', 'Pandas'],
-        github: '#',
         demo: 'https://hakeemproduction.alactic.io/',
         featured: false,
         category: ['Web Development', 'AI/ML', 'Python'],
@@ -148,7 +143,6 @@ const projects = [
         description:
             'GPT-4o-mini powered chatbot with RAG for a real estate company. Features include property search, AI-driven Q&A, web scraping, PDF extraction, and cloud deployment.',
         tech: ['Flask', 'Python', 'MongoDB', 'JavaScript', 'HTML5', 'CSS3', 'OpenAI'],
-        github: '#',
         demo: 'https://adityadweller.alactic.io/',
         featured: false,
         category: ['Web Development', 'AI/ML', 'Python'],
@@ -184,6 +178,7 @@ export default function Projects() {
                             className={`${styles.filterButton} ${activeFilter === filter ? styles.active : ''
                                 }`}
                             onClick={() => setActiveFilter(filter)}
+                            aria-pressed={activeFilter === filter}
                         >
                             {filter}
                         </button>
@@ -224,15 +219,17 @@ export default function Projects() {
                                 </div>
 
                                 <div className={styles.links}>
-                                    <a
-                                        href={project.github}
-                                        className={styles.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <HiCode size={20} />
-                                        Code
-                                    </a>
+                                    {project.github && (
+                                        <a
+                                            href={project.github}
+                                            className={styles.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <HiCode size={20} />
+                                            Code
+                                        </a>
+                                    )}
                                     <a
                                         href={project.demo}
                                         className={styles.link}

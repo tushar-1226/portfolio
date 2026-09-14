@@ -24,12 +24,12 @@ const achievements = [
     },
     {
         id: 3,
-        year: '2026 Expected Graduation Year',
+        year: '2026',
         icon: FaGraduationCap,
-        title: 'Expected Graduation Year',
+        title: 'B.Tech in Computer Science & Engineering',
         organization: 'B.Tech in Computer Science and Engineering.',
         description:
-            'Completed the B.Tech in Computer Science and Engineering.',
+            'Completed coursework in computer science, software engineering, and applied development.',
     },
     {
         id: 4,

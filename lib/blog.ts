@@ -15,6 +15,7 @@ export type BlogPost = {
   tags: string[];
   content: string; // raw MDX content
   slug: string;
+  publishedAt: string;
 };
 
 export function getSortedPostsData(): BlogPost[] {
@@ -35,7 +36,7 @@ export function getSortedPostsData(): BlogPost[] {
     // Use gray-matter to parse the post metadata section
     const matterResult = matter(fileContents);
 
-    const data = matterResult.data as { date?: Date | string; [key: string]: any };
+    const data = matterResult.data as { date?: Date | string; [key: string]: unknown };
     // Safe date serialization
     const dateStr = data.date instanceof Date 
       ? data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) 
@@ -47,6 +48,7 @@ export function getSortedPostsData(): BlogPost[] {
       content: matterResult.content,
       ...matterResult.data,
       date: dateStr,
+      publishedAt: data.date instanceof Date ? data.date.toISOString() : (data.date || ''),
     } as BlogPost;
   });
 
@@ -66,7 +68,7 @@ export function getPostData(slug: string): BlogPost | undefined {
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const matterResult = matter(fileContents);
 
-  const data = matterResult.data as { date?: Date | string; [key: string]: any };
+  const data = matterResult.data as { date?: Date | string; [key: string]: unknown };
   const dateStr = data.date instanceof Date 
     ? data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) 
     : (data.date as string || '');
@@ -76,5 +78,6 @@ export function getPostData(slug: string): BlogPost | undefined {
     content: matterResult.content,
     ...matterResult.data,
     date: dateStr,
+    publishedAt: data.date instanceof Date ? data.date.toISOString() : (data.date || ''),
   } as BlogPost;
 }

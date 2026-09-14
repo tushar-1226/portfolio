@@ -1,19 +1,26 @@
-import { blogPostsById } from '@/utils/blogData';
 import { NextResponse } from 'next/server';
+import { getSortedPostsData } from '@/lib/blog';
+import { siteUrl } from '@/lib/site';
 
-const siteUrl = 'https://yourportfolio.com';
+const escapeXml = (value: string) => value.replace(/[<>&'"]/g, (character) => ({
+  '<': '&lt;',
+  '>': '&gt;',
+  '&': '&amp;',
+  "'": '&apos;',
+  '"': '&quot;',
+}[character] || character));
 
 export async function GET() {
-  const items = Object.values(blogPostsById)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const items = getSortedPostsData();
 
   const rssItems = items
     .map((post) => `
     <item>
       <title><![CDATA[${post.title}]]></title>
-      <link>${siteUrl}/blog/${post.id}</link>
-      <guid isPermaLink="true">${siteUrl}/blog/${post.id}</guid>
+      <link>${siteUrl}/blog/${post.slug}</link>
+      <guid isPermaLink="true">${siteUrl}/blog/${post.slug}</guid>
       <description><![CDATA[${post.description}]]></description>
+      <pubDate>${escapeXml(new Date(post.publishedAt).toUTCString())}</pubDate>
     </item>`)
     .join('\n');
 

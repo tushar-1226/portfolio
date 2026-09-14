@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL(siteUrl),
     manifest: '/manifest.json',
     title: 'Tushar Kumar',
     description: 'Portfolio of Tushar Kumar - Python Backend Engineer specializing in AI, Machine Learning, and Full-Stack Development. Experienced in building scalable applications with Azure, OpenAI, Django, and Next.js.',
@@ -19,16 +20,19 @@ export const metadata: Metadata = {
     ],
     authors: [{ name: 'Tushar Kumar' }],
     creator: 'Tushar Kumar',
+    alternates: {
+        canonical: '/',
+    },
     openGraph: {
         type: 'website',
         locale: 'en_US',
-        url: 'https://yourportfolio.com',
+        url: siteUrl,
         siteName: 'Tushar Kumar Portfolio',
         title: 'Tushar Kumar | Python Backend Engineer & AI/ML Enthusiast',
         description: 'Portfolio showcasing projects in AI, Machine Learning, and Full-Stack Development',
         images: [
             {
-                url: '/og-image.jpg',
+                url: '/opengraph-image',
                 width: 1200,
                 height: 630,
                 alt: 'Tushar Kumar Portfolio',
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
         title: 'Tushar Kumar | Python Backend Engineer',
         description: 'Portfolio showcasing projects in AI, Machine Learning, and Full-Stack Development',
         creator: '@the_name_Tushar',
-        images: ['/og-image.jpg'],
+        images: ['/opengraph-image'],
     },
     robots: {
         index: true,

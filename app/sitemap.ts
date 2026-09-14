@@ -1,44 +1,44 @@
 import { getSortedPostsData } from '@/lib/blog';
+import { siteUrl } from '@/lib/site';
 
 export default function sitemap() {
-    const baseUrl = 'https://yourportfolio.com'; // TODO: Update with actual domain
     const posts = getSortedPostsData();
 
     return [
         {
-            url: baseUrl,
+            url: siteUrl,
             lastModified: new Date(),
             changeFrequency: 'weekly' as const,
             priority: 1,
         },
         {
-            url: `${baseUrl}#about`,
+            url: `${siteUrl}#about`,
             lastModified: new Date(),
             changeFrequency: 'monthly' as const,
             priority: 0.8,
         },
         {
-            url: `${baseUrl}#projects`,
+            url: `${siteUrl}#projects`,
             lastModified: new Date(),
             changeFrequency: 'weekly' as const,
             priority: 0.9,
         },
         {
-            url: `${baseUrl}#blog`,
+            url: `${siteUrl}#blog`,
             lastModified: new Date(),
             changeFrequency: 'weekly' as const,
             priority: 0.7,
         },
         {
-            url: `${baseUrl}#contact`,
+            url: `${siteUrl}#contact`,
             lastModified: new Date(),
             changeFrequency: 'monthly' as const,
             priority: 0.6,
         },
         // Individual blog posts
         ...posts.map((post) => ({
-            url: `${baseUrl}/blog/${post.slug}`,
-            lastModified: new Date(post.date),
+            url: `${siteUrl}/blog/${post.slug}`,
+            lastModified: new Date(post.publishedAt),
             changeFrequency: 'monthly' as const,
             priority: 0.7,
         })),
