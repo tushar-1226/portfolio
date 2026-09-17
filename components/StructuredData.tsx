@@ -12,10 +12,10 @@ export default function StructuredData() {
             socialLinks.linkedin,
             socialLinks.x,
         ],
-        jobTitle: 'Python Backend Engineer',
+        jobTitle: 'AI Engineer',
         worksFor: {
             '@type': 'Organization',
-            name: 'Alactic Inc.',
+            name: 'Ihiva.ai',
         },
         description:
             'Python Backend Engineer specializing in AI, Machine Learning, and Full-Stack Development',

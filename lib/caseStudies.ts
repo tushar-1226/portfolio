@@ -15,6 +15,8 @@ export type CaseStudy = {
   approach: CaseStudySection[];
   outcomes: string[];
   links: { label: string; href: string }[];
+  /** Optional hero screenshot. Drop the file in public/projects/ and set src to '/projects/<file>'. */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const caseStudies: CaseStudy[] = [

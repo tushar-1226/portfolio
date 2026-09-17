@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HiArrowLeft, HiExternalLink } from 'react-icons/hi';
@@ -31,11 +32,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
             url,
             title,
             description: study.tagline,
+            ...(study.image && { images: [{ url: study.image.src, alt: study.image.alt, width: study.image.width, height: study.image.height }] }),
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description: study.tagline,
+            ...(study.image && { images: [study.image.src] }),
         },
     };
 }
@@ -56,6 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         url: `${siteUrl}/projects/${study.slug}`,
         author: { '@type': 'Person', name: siteName, url: siteUrl },
         keywords: study.stack.join(', '),
+        ...(study.image && { image: `${siteUrl}${study.image.src}` }),
     };
 
     const otherStudies = caseStudies.filter((other) => other.slug !== study.slug);
@@ -94,6 +98,19 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                         ))}
                     </ul>
                 </header>
+
+                {study.image && (
+                    <figure className={styles.hero}>
+                        <Image
+                            src={study.image.src}
+                            alt={study.image.alt}
+                            width={study.image.width}
+                            height={study.image.height}
+                            sizes="(max-width: 800px) 100vw, 800px"
+                            priority
+                        />
+                    </figure>
+                )}
 
                 <section className={styles.section} aria-labelledby="overview">
                     <h2 id="overview" className={styles.sectionTitle}>Overview</h2>
