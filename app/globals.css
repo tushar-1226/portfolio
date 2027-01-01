@@ -1,295 +1,165 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
-  /* Neutral Monochrome Color Palette */
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-dark-surface: #000000;
-  --color-mid-surface: #111111;
-  --color-light-surface: #222222;
-  --color-gray-900: #1a1a1a;
-  --color-gray-800: #262626;
-  --color-gray-700: #333333;
-  --color-gray-600: #404040;
-  --color-gray-500: #737373;
-  --color-gray-400: #a3a3a3;
-  --color-gray-300: #d4d4d4;
-  --color-gray-200: #e5e5e5;
+  /* Linear / Vercel Engineering Spec — Dark (Default) */
+  --bg-primary: #09090b;
+  --bg-secondary: #0f0f11;
+  --bg-tertiary: #18181b;
+  --bg-hover: #141417;
+  --bg-color: #09090b;
 
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 2rem;
-  --spacing-lg: 4rem;
-  --spacing-xl: 6rem;
-  --spacing-2xl: 8rem;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
 
-  /* Typography */
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
-  --font-size-5xl: 3rem;
-  --font-size-6xl: 4rem;
+  --border-color: #27272a;
+  --border-subtle: #1e1e22;
+  --border-strong: #3f3f46;
 
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --accent-primary: #fafafa;
+  --accent-secondary: #e4e4e7;
+  --status-green: #22c55e;
+  --status-green-bg: rgba(34, 197, 94, 0.1);
+  --status-green-border: rgba(34, 197, 94, 0.25);
+
+  --nav-bg: rgba(9, 9, 11, 0.85);
+
+  /* Layout */
+  --container-width: 780px;
+  --section-gap: 5.5rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 
   /* Transitions */
-  --transition-fast: 150ms ease-in-out;
-  --transition-base: 300ms ease-in-out;
-  --transition-slow: 500ms ease-in-out;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
-
-  /* Theme Colors - Dark Theme (Default) */
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --bg-tertiary: #171717;
-  --bg-color: #000000;
-  --text-primary: #ffffff;
-  --text-secondary: #cccccc;
-  --text-tertiary: #999999;
-  --border-color: #333333;
-  --accent-primary: #ffffff; /* White Accent */
-  --accent-secondary: #eeeeee; /* Off-White Accent */
+  --transition-fast: 140ms ease;
+  --transition-base: 220ms ease;
 }
 
-/* Light Theme - Clean Aesthetic */
 [data-theme="light"] {
   --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --bg-tertiary: #e5e5e5;
+  --bg-secondary: #fafafa;
+  --bg-tertiary: #f4f4f5;
+  --bg-hover: #f4f4f5;
   --bg-color: #ffffff;
-  --text-primary: #000000; /* Solid black */
-  --text-secondary: #1a1a1a;
-  --text-tertiary: #333333;
-  --border-color: #000000; /* Solid black edge */
-  --accent-primary: #000000; /* Black accent instead of red */
-  --accent-secondary: #333533;
 
-  /* Particle Colors */
-  --particle-color: rgba(0, 0, 0, 0.15);
-  --particle-connect: rgba(0, 0, 0, 0.1);
-}
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-tertiary: #71717a;
 
-:root {
-  /* ... existing dark theme defaults ... */
-  --particle-color: rgba(255, 255, 255, 0.15);
-  --particle-connect: rgba(255, 255, 255, 0.1);
+  --border-color: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --border-strong: #d4d4d8;
+
+  --accent-primary: #09090b;
+  --accent-secondary: #27272a;
+  --status-green: #16a34a;
+  --status-green-bg: rgba(22, 163, 74, 0.08);
+  --status-green-border: rgba(22, 163, 74, 0.22);
+
+  --nav-bg: rgba(255, 255, 255, 0.85);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-/* Custom Scrollbar - Theme Aware */
+code,
+pre,
+.mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  background: var(--border-strong);
 }
 
-/* Selection - Theme Aware */
+/* Selection */
 ::selection {
   background-color: var(--text-primary);
   color: var(--bg-primary);
 }
 
-/* Typography Utilities */
+/* Typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
+  color: var(--text-primary);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-h1 {
-  font-size: var(--font-size-6xl);
-}
-
-h2 {
-  font-size: var(--font-size-5xl);
-}
-
-h3 {
-  font-size: var(--font-size-4xl);
-}
-
-h4 {
-  font-size: var(--font-size-3xl);
-}
-
-/* Links */
 a {
   color: inherit;
   text-decoration: none;
-  transition: opacity var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-a:hover {
-  opacity: 0.7;
-}
-
-/* Button Base */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
   background: none;
-  transition: all var(--transition-base);
+  color: inherit;
+  transition: all var(--transition-fast);
 }
 
 :focus-visible {
-  outline: 3px solid var(--text-primary);
-  outline-offset: 3px;
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
-/* Container */
-.container {
-  max-width: 1200px;
+/* Shared container */
+.spec-container {
+  width: 100%;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 var(--spacing-md);
+  padding: 0 1.5rem;
 }
 
-/* Mobile Small (320px - 480px) */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   :root {
-    --spacing-md: 1rem;
-    --spacing-lg: 2rem;
-    --spacing-xl: 3rem;
-    --spacing-2xl: 4rem;
-
-    --font-size-6xl: 2rem;
-    --font-size-5xl: 1.75rem;
-    --font-size-4xl: 1.5rem;
-    --font-size-3xl: 1.25rem;
-    --font-size-2xl: 1.125rem;
+    --section-gap: 4rem;
   }
 
-  .container {
-    padding: 0 1rem;
+  .spec-container {
+    padding: 0 1.15rem;
   }
-
-  /* Ensure minimum touch targets */
-  button,
-  a[role="button"] {
-    min-height: 44px;
-    min-width: 44px;
-  }
-}
-
-/* Mobile Large & Tablets (481px - 768px) */
-@media (min-width: 481px) and (max-width: 768px) {
-  :root {
-    --font-size-6xl: 2.5rem;
-    --font-size-5xl: 2rem;
-    --font-size-4xl: 1.75rem;
-    --font-size-3xl: 1.5rem;
-  }
-
-  .container {
-    padding: 0 1.5rem;
-  }
-}
-
-/* Tablets & Small Desktops (769px - 1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .container {
-    padding: 0 2rem;
-  }
-}
-
-/* Smooth Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideDown {
-  from {
-    transform: translateY(-30px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* Gradient Text Effect - Monochrome Theme */
-.gradient-text {
-  background: linear-gradient(
-    135deg,
-    var(--text-primary) 0%,
-    var(--text-tertiary) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }

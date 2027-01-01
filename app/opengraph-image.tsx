@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Tushar Kumar — Python Backend Engineer and AI/ML Developer';
+export const alt = 'Tushar Kumar — AI Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
           Tushar Kumar
         </div>
         <div style={{ color: '#d4d4d4', fontSize: 36, marginTop: 28 }}>
-          Python Backend Engineer · AI/ML Developer
+          AI Engineer · Gen-AI Systems &amp; Backend
         </div>
         <div style={{ background: '#ffffff', height: 3, marginTop: 52, width: 160 }} />
       </div>

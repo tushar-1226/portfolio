@@ -1,7 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { HiArrowLeft, HiCalendar, HiClock, HiDocument } from 'react-icons/hi';
+import Link from 'next/link';
+import { HiArrowLeft, HiCalendar, HiClock } from 'react-icons/hi';
 import styles from './BlogPostViewer.module.css';
 import { BlogPost } from '@/lib/blog';
 import { ReactNode } from 'react';
@@ -12,31 +12,23 @@ interface BlogPostViewerProps {
 }
 
 export default function BlogPostViewer({ post, children }: BlogPostViewerProps) {
-    const router = useRouter();
-
     return (
         <div className={styles.blogPost}>
             <div className={styles.container}>
-                <button
-                    className={styles.backButton}
-                    onClick={() => router.push('/#blog')}
-                >
-                    <HiArrowLeft size={20} />
-                    <span>Back to Blog</span>
-                </button>
+                <Link href="/#blog" className={styles.backButton}>
+                    <HiArrowLeft size={16} aria-hidden="true" />
+                    <span>Back to Writing</span>
+                </Link>
 
-                <div className={styles.header}>
+                <header className={styles.header}>
                     <div className={styles.metadata}>
-                        <span className={`${styles.badge} ${styles[post.color]}`}>
-                            <HiDocument size={16} />
-                            {post.type}
-                        </span>
+                        <span className={styles.badge}>{post.type}</span>
                         <span className={styles.metaItem}>
-                            <HiCalendar size={16} />
+                            <HiCalendar size={14} aria-hidden="true" />
                             {post.date}
                         </span>
                         <span className={styles.metaItem}>
-                            <HiClock size={16} />
+                            <HiClock size={14} aria-hidden="true" />
                             {post.readTime}
                         </span>
                     </div>
@@ -51,17 +43,21 @@ export default function BlogPostViewer({ post, children }: BlogPostViewerProps) 
                             </span>
                         ))}
                     </div>
-                </div>
+                </header>
 
                 <article className={styles.content}>
                     {children}
                 </article>
 
-                <div className={styles.footer}>
-                    <button className={styles.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        Back to Top ↑
+                <footer className={styles.footer}>
+                    <button
+                        type="button"
+                        className={styles.backToTop}
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    >
+                        Back to top ↑
                     </button>
-                </div>
+                </footer>
             </div>
         </div>
     );

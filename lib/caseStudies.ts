@@ -21,6 +21,72 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'iro-ai-analyst',
+    title: 'IRO — AI Analyst',
+    tagline: 'Agentic, multi-LLM analyst that answers business questions over spreadsheets and databases with verified figures and cited source rows.',
+    role: 'AI Engineer — Owner, Gen-AI layer of IRO',
+    timeframe: 'Ihiva.ai, Apr 2026 – Present',
+    stack: [
+      'Python',
+      'FastAPI',
+      'asyncio',
+      'NATS JetStream',
+      'Protobuf',
+      'PostgreSQL',
+      'Redis',
+      'ClickHouse',
+      'Prometheus',
+      'OpenTelemetry',
+      'Rust',
+      'Go',
+    ],
+    summary:
+      'I own the Gen-AI layer of IRO, Ihiva.ai\'s AI analyst for business leaders, working end to end across a five-service, event-driven platform (Python, Rust, Go, TypeScript) — from multi-provider LLM routing, evaluation, and cost control to multi-tenant security and reliability under failure.',
+    problem: [
+      'Business leaders need answers over messy spreadsheets and live databases where a single hallucinated number destroys trust.',
+      'Relying on one LLM provider creates outage risk, cost spikes, and data-residency gaps across enterprise tenants.',
+      'Multi-tenant analytics systems face strict pen-test scrutiny: tenant-scope leaks, PII exposure in prompts, and prompt-injection attacks in uploaded files.',
+    ],
+    approach: [
+      {
+        heading: 'Agentic analyst & verified streaming',
+        body: [
+          'Built IRO\'s tool-calling agent that reads Excel workbooks and connected databases through typed, tenant-scoped SQL tools, checks every figure against tool evidence before it is shown, and cites the source rows behind each number.',
+          'Added verified token streaming, where each statement is checked against evidence before it reaches the reader, alongside short- and long-term conversation memory and the Universal Strategic Schema (a versioned JSON contract enforced with forced tool-calling).',
+        ],
+      },
+      {
+        heading: 'Model-agnostic LLM layer & cost control',
+        body: [
+          'Built a single router over 6 providers (DeepSeek, OpenAI, Gemini, Anthropic, Kimi, Ollama) with a contract test suite per adapter, per-tenant model policy and region pinning, failover in under 1 s, and a fail-closed local-only mode proven by a socket-level egress test.',
+          'Shipped a per-call token ledger (tenant, workspace, user, feature, cache hits), per-question token budgets, and per-tenant spend-anomaly alerts in Prometheus, tracing every question to the user who asked it including the change in the Rust API gateway.',
+        ],
+      },
+      {
+        heading: 'Multi-tenant security & reliability under failure',
+        body: [
+          'Implemented PII and secret redaction before every model call, prompt-injection defences on file content, audited security refusals, and dead letters that never carry user data (Python and Rust).',
+          'Fixed the Rust SQL engine to close 7 tenant-scope escapes (a live probe that leaked ~10M rows now returns none) and authored the vendor pen-test pack.',
+          'Built an event-driven core on NATS JetStream with versioned Protobuf contracts and a saga + transactional-outbox design; chaos drills cut crashed-process recovery from a 183 s timeout error to a full answer in 73 s and fixed an answer lost during a broker outage.',
+        ],
+      },
+      {
+        heading: 'Quality gates & observability',
+        body: [
+          'Maintain a frozen 113-case golden set with a live multi-model runner, 9,500+ automated tests, an 85% per-module diff-coverage gate in CI, a review ratchet that only lets code debt shrink, and an evidence register tying 40 product claims to the tests that prove them.',
+          'Added OpenTelemetry spans per agent turn and tool call; profiled and bisected agent-loop latency, removing a rule that had doubled turn time.',
+        ],
+      },
+    ],
+    outcomes: [
+      'Unified 6 LLM providers behind one contract-tested router with <1 s failover and a socket-verified local-only mode.',
+      'Closed 7 tenant-scope escapes in the Rust SQL engine — eliminating a live probe leak of ~10M rows.',
+      'Cut crashed-process recovery from a 183 s timeout error to a full answer in 73 s in chaos drills.',
+      '9,500+ automated tests, 113-case frozen golden set, 85% diff-coverage gate, and 40 evidence-linked product claims.',
+    ],
+    links: [{ label: 'Ihiva.ai', href: 'https://ihiva.ai/' }],
+  },
+  {
     slug: 'alactic-agi',
     title: 'Alactic AGI',
     tagline: 'Enterprise AI dataset creation platform for multi-source web and document content.',

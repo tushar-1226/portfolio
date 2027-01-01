@@ -3,33 +3,27 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
-import SolidBackground from '@/components/SolidBackground';
 import BackToTop from '@/components/BackToTop';
+import { getSortedPostsData } from '@/lib/blog';
 
-// Dynamic imports for heavy components
-const Testimonials = dynamic(() => import('@/components/Testimonials'));
-const Achievements = dynamic(() => import('@/components/Achievements'));
 const Skills = dynamic(() => import('@/components/Skills'));
+const Achievements = dynamic(() => import('@/components/Achievements'));
+const Testimonials = dynamic(() => import('@/components/Testimonials'));
 const Blog = dynamic(() => import('@/components/Blog'));
 const Contact = dynamic(() => import('@/components/Contact'));
 const Footer = dynamic(() => import('@/components/Footer'));
-
-import { getSortedPostsData } from '@/lib/blog';
-
-// ... other imports
 
 export default function Home() {
   const posts = getSortedPostsData();
 
   return (
     <main>
-      <SolidBackground />
       <Navbar />
       <Hero />
       <About />
+      <Achievements />
       <Projects />
       <Skills />
-      <Achievements />
       <Testimonials />
       <Blog posts={posts} />
       <Contact />
@@ -38,4 +32,3 @@ export default function Home() {
     </main>
   );
 }
-

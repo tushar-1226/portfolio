@@ -6,51 +6,36 @@ import styles from './About.module.css';
 export default function About() {
     return (
         <section id="about" className={styles.about}>
-            <div className={styles.container}>
-                <h2 className={styles.title}>
-                    About Me
-                </h2>
+            <div className="spec-container">
+                <div className={styles.sectionHeader}>
+                    <span className={styles.sectionIndex}>01</span>
+                    <h2 className={styles.sectionTitle}>About</h2>
+                </div>
 
-                <div className={styles.content}>
-                    <div className={styles.imageContainer}>
-                        <Image
-                            src="/profile.jpg"
-                            alt="Tushar Kumar - Python Backend Engineer"
-                            width={400}
-                            height={600}
-                            className={styles.profileImage}
-                            quality={75}
-                            sizes="(max-width: 768px) 100vw, 400px"
-                            placeholder="blur"
-                            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAIAAoDASIAAhEBAxAQHw/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
-                        />
+                <div className={styles.grid}>
+                    <div className={styles.copy}>
+                        <p>
+                            I&apos;m an AI Engineer who builds reliable, observable, and tenant-safe Gen-AI systems. At <strong>Ihiva.ai</strong>, I work end to end across a five-service, event-driven platform in Python, Rust, Go, and TypeScript.
+                        </p>
+                        <p>
+                            My day-to-day spans model routing and failover, evaluation golden sets, per-call token ledgers, prompt-injection defences, transactional outbox recovery, and OpenTelemetry tracing — making sure LLM outputs are grounded in real evidence and stay resilient under failure.
+                        </p>
+                        <p>
+                            Before Ihiva.ai, I built Alactic AGI at Alactic Inc., turning multi-source web content and documents into quality-scored AI datasets at 95%+ accuracy while cutting curation time by 70%. I graduated with a B.Tech in Computer Science &amp; Engineering in 2026.
+                        </p>
                     </div>
 
-                    <div className={styles.text}>
-                        <p className={styles.paragraph}>
-                            I am a passionate Python developer with a strong focus on building robust, efficient, and scalable software solutions. With a keen eye for clean architecture and maintainable code, I transform complex ideas into reliable applications using Python and its modern ecosystems.
-                        </p>
-                        <p className={styles.paragraph}>
-                            My journey in technology has been shaped by curiosity and a commitment to continuous learning. I specialize in developing backend systems, automation tools, data-driven applications, and APIs that are designed for performance, scalability, and long-term reliability.
-                        </p>
-                        <p className={styles.paragraph}>
-                            Beyond development, I actively explore emerging technologies, contribute to open-source projects, and share insights with the developer community. I believe in writing code that not only works but is readable, testable, and built to evolve with changing requirements.
-                        </p>
-
-                        <div className={styles.stats}>
-                            <div className={styles.stat}>
-                                <h3>1+</h3>
-                                <p>Years Experience</p>
-                            </div>
-                            <div className={styles.stat}>
-                                <h3>5+</h3>
-                                <p>Projects Completed</p>
-                            </div>
-                            <div className={styles.stat}>
-                                <h3>AI + Backend</h3>
-                                <p>Production-focused work</p>
-                            </div>
-                        </div>
+                    <div className={styles.photoWrap}>
+                        <Image
+                            src="/profile.jpg"
+                            alt="Tushar Kumar — AI Engineer"
+                            width={220}
+                            height={260}
+                            className={styles.photo}
+                            quality={80}
+                            sizes="(max-width: 640px) 160px, 220px"
+                        />
+                        <span className={styles.caption}>Gurgaon, India · 2026 grad</span>
                     </div>
                 </div>
             </div>

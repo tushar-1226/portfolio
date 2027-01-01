@@ -77,10 +77,11 @@ export default function Contact() {
 
     return (
         <section id="contact" className={styles.contact}>
-            <div className={styles.container}>
-                <h2 className={styles.title}>
-                    Get In Touch
-                </h2>
+            <div className="spec-container">
+                <div className={styles.sectionHeader}>
+                    <span className={styles.sectionIndex}>07</span>
+                    <h2 className={styles.sectionTitle}>Contact</h2>
+                </div>
 
                 <div className={styles.content}>
                     <div className={styles.info}>

@@ -1,133 +1,159 @@
-.achievements {
-    padding: var(--spacing-2xl) 0;
-    background-color: transparent;
-    position: relative;
+.section {
+  padding: var(--section-gap) 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 var(--spacing-md);
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
 }
 
-.title {
-    font-size: var(--font-size-5xl);
-    text-align: center;
-    margin-bottom: var(--spacing-xl);
-    font-weight: 700;
+.sectionIndex {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
 }
 
-.timeline {
-    position: relative;
-    padding-left: 11rem;
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 11rem;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.2) 100%);
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
-.timelineItem {
-    position: relative;
-    margin-bottom: 3rem;
-    padding-left: 3rem;
+.entry {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border-color);
 }
 
-.year {
-    position: absolute;
-    left: -11rem;
-    top: 0;
-    width: 9rem;
-    font-size: var(--font-size-lg);
-    font-weight: 600;
-    color: var(--text-tertiary);
-    line-height: 1.35;
-    text-align: right;
+.entryTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
 }
 
-.iconContainer {
-    position: absolute;
-    left: -0.75rem;
-    top: 0;
-    width: 3rem;
-    height: 3rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(200, 200, 200, 0.7) 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    border: 3px solid var(--bg-secondary);
+.role {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
 }
 
-.content {
-    background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-base);
-    overflow-wrap: anywhere;
+.company {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
 }
 
-.content:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    transform: translateX(5px);
+.period {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  padding-top: 0.15rem;
 }
 
-.achievementTitle {
-    font-size: var(--font-size-2xl);
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
+.stack {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
 }
 
-.organization {
-    font-size: var(--font-size-base);
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-weight: 500;
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
 }
 
-.description {
-    font-size: var(--font-size-base);
-    color: var(--text-tertiary);
-    line-height: 1.6;
+.bullets li {
+  position: relative;
+  padding-left: 1rem;
 }
 
-@media (max-width: 768px) {
-    .timeline {
-        padding-left: 1rem;
-    }
+.bullets li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--text-tertiary);
+}
 
-    .timeline::before {
-        left: 1rem;
-    }
+.bullets strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
 
-    .year {
-        position: static;
-        transform: none;
-        width: auto;
-        margin-bottom: 0.5rem;
-        display: block;
-        text-align: left;
-    }
+.educationBlock {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
 
-    .timelineItem {
-        padding-left: 2.5rem;
-    }
+.subTitle {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  margin-bottom: 1rem;
+}
 
-    .iconContainer {
-        left: -0.5rem;
-        width: 2.5rem;
-        height: 2.5rem;
-    }
+.eduList {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
 
-    .title {
-        font-size: var(--font-size-4xl);
-    }
+.eduRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-secondary);
+}
+
+.eduRow + .eduRow {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.eduTitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.eduInstitution {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 640px) {
+  .entryTop,
+  .eduRow {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .entry {
+    padding-left: 1rem;
+  }
 }

@@ -1,83 +1,54 @@
 'use client';
 
-import { FaGithub, FaLinkedin, FaHeart } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import styles from './Footer.module.css';
 import { socialLinks } from '@/lib/site';
+import styles from './Footer.module.css';
 
 export default function Footer() {
     return (
         <footer className={styles.footer}>
-            <div className={styles.container}>
-                <div className={styles.content}>
-                    <div className={styles.brand}>
-                        <h3 className={styles.brandName}>Portfolio</h3>
-                        <p className={styles.tagline}>
-                            Created by Tushar with <FaHeart className={styles.heartIcon} />
-                        </p>
-                    </div>
+            <div className={`spec-container ${styles.inner}`}>
+                <p className={styles.copy} suppressHydrationWarning>
+                    © {new Date().getFullYear()} Tushar Kumar
+                </p>
 
-                    <div className={styles.links}>
-                        <h4 className={styles.linksTitle}>Quick Links</h4>
-                        <ul className={styles.linksList}>
-                            <li>
-                                <a href="#about">About</a>
-                            </li>
-                            <li>
-                                <a href="#projects">Projects</a>
-                            </li>
-                            <li>
-                                <a href="#achievements">Achievements</a>
-                            </li>
-                            <li>
-                                <a href="#blog">Blog</a>
-                            </li>
-                            <li>
-                                <a href="#contact">Contact</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className={styles.socials}>
-                        <h4 className={styles.socialsTitle}>Connect</h4>
-                        <div className={styles.socialLinks}>
-                            <a
-                                href={socialLinks.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.socialLink}
-                                aria-label="Tushar Kumar on GitHub"
-                            >
-                                <FaGithub size={20} />
-                            </a>
-                            <a
-                                href={socialLinks.linkedin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.socialLink}
-                                aria-label="Tushar Kumar on LinkedIn"
-                            >
-                                <FaLinkedin size={20} />
-                            </a>
-                            <a
-                                href={socialLinks.x}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.socialLink}
-                                aria-label="Tushar Kumar on X"
-                            >
-                                <FaXTwitter size={20} />
-                            </a>
-                        </div>
-                    </div>
+                <div className={styles.links}>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Work</a>
+                    <a href="#blog">Writing</a>
+                    <a href="/rss.xml">RSS</a>
                 </div>
 
-                <div className={styles.bottom}>
-                    <p className={styles.copyright} suppressHydrationWarning>
-                        © {new Date().getFullYear()} Tushar. All rights reserved.
-                    </p>
+                <div className={styles.socials}>
+                    <a
+                        href={socialLinks.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                        className={styles.socialLink}
+                    >
+                        <FaGithub size={15} />
+                    </a>
+                    <a
+                        href={socialLinks.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        className={styles.socialLink}
+                    >
+                        <FaLinkedin size={15} />
+                    </a>
+                    <a
+                        href={socialLinks.x}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="X"
+                        className={styles.socialLink}
+                    >
+                        <FaXTwitter size={15} />
+                    </a>
                 </div>
-
             </div>
         </footer>
     );

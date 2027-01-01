@@ -2,52 +2,40 @@
 
 import { useState, useEffect } from 'react';
 import { smoothScrollTo } from '@/utils/smoothScroll';
-import { HiMenu, HiX, HiSparkles } from 'react-icons/hi';
+import { HiMenu, HiX } from 'react-icons/hi';
 import ThemeToggle from './ThemeToggle';
 import styles from './Navbar.module.css';
 
 const navItems = [
-    { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'achievements', label: 'Achievements' },
-    { id: 'blog', label: 'Blog' },
-    { id: 'contact', label: 'Contact' },
-];
-
-const scrolledNavItems = [
-    { id: 'projects', label: 'Projects' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'achievements', label: 'Achievements' },
-    { id: 'blog', label: 'Blog' },
+    { id: 'blog', label: 'Writing' },
     { id: 'contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
-    const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
+    const [activeSection, setActiveSection] = useState('');
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 100);
-
-            // Update active section based on scroll position
             const sections = navItems.map((item) => item.id);
+            let current = '';
             for (const section of sections) {
                 const element = document.getElementById(section);
                 if (element) {
                     const rect = element.getBoundingClientRect();
-                    if (rect.top <= 100 && rect.bottom >= 100) {
-                        setActiveSection(section);
-                        break;
+                    if (rect.top <= 140) {
+                        current = section;
                     }
                 }
             }
+            setActiveSection(current);
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -57,103 +45,58 @@ export default function Navbar() {
     };
 
     return (
-        <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
-            {!isScrolled ? (
-                // Initial State - Full Navbar
-                <div className={styles.fullNavbar}>
-                    <div className={styles.container}>
-                        {/* Left Section - Logo & Navigation */}
-                        <div className={styles.leftSection}>
-                            <button
-                                type="button"
-                                className={styles.logo}
-                                onClick={() => handleNavClick('hero')}
-                            >
-                                <span className={styles.logoText}>Portfolio</span>
-                                <HiSparkles className={styles.logoIcon} />
-                            </button>
+        <header className={styles.header}>
+            <div className={styles.inner}>
+                <button
+                    type="button"
+                    className={styles.brand}
+                    onClick={() => smoothScrollTo('hero')}
+                >
+                    tushar<span className={styles.brandMuted}>.dev</span>
+                </button>
 
-                            {/* Desktop Navigation Links */}
-                            <ul className={styles.navList}>
-                                {navItems.slice(1, 6).map((item) => (
-                                    <li key={item.id}>
-                                        <button
-                                            onClick={() => handleNavClick(item.id)}
-                                            className={`${styles.navLink} ${activeSection === item.id ? styles.active : ''
-                                                }`}
-                                        >
-                                            {item.label}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        {/* Right Section - CTAs */}
-                        <div className={styles.rightSection}>
-                            <button
-                                onClick={() => handleNavClick('contact')}
-                                className={styles.ctaPrimary}
-                            >
-                                <HiSparkles size={16} />
-                                Get in Touch
-                            </button>
-                            <ThemeToggle />
-                        </div>
-
-                        {/* Mobile Menu Button */}
+                <nav className={styles.desktopNav} aria-label="Primary navigation">
+                    {navItems.map((item) => (
                         <button
-                            className={styles.mobileMenuButton}
-                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            aria-label="Toggle menu"
-                            aria-expanded={isMobileMenuOpen}
-                            aria-controls="mobile-navigation"
+                            key={item.id}
+                            type="button"
+                            onClick={() => handleNavClick(item.id)}
+                            className={`${styles.navLink} ${activeSection === item.id ? styles.active : ''}`}
                         >
-                            {isMobileMenuOpen ? <HiX size={24} /> : <HiMenu size={24} />}
+                            {item.label}
                         </button>
-                    </div>
-                </div>
-            ) : (
-                // Scrolled State - Centered Pill Navigation
-                <div className={styles.scrolledNavbar}>
-                    <div className={styles.pillContainer}>
-                        {scrolledNavItems.map((item) => (
-                            <button
-                                key={item.id}
-                                onClick={() => handleNavClick(item.id)}
-                                className={`${styles.pillButton} ${activeSection === item.id ? styles.pillActive : ''
-                                    }`}
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                    </div>
+                    ))}
+                </nav>
 
-                    {/* Theme Toggle on Right */}
-                    <div className={styles.scrolledThemeToggle}>
-                        <ThemeToggle />
-                    </div>
+                <div className={styles.actions}>
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        className={styles.mobileMenuButton}
+                        onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                        aria-label="Toggle menu"
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-navigation"
+                    >
+                        {isMobileMenuOpen ? <HiX size={18} /> : <HiMenu size={18} />}
+                    </button>
                 </div>
-            )}
+            </div>
 
-            {/* Mobile Menu */}
-            {isMobileMenuOpen && !isScrolled && (
+            {isMobileMenuOpen && (
                 <div className={styles.mobileMenu} id="mobile-navigation">
-                    <ul className={styles.mobileNavList}>
-                        {navItems.map((item) => (
-                            <li key={item.id}>
-                                <button
-                                    onClick={() => handleNavClick(item.id)}
-                                    className={`${styles.mobileNavLink} ${activeSection === item.id ? styles.active : ''
-                                        }`}
-                                >
-                                    {item.label}
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
+                    {navItems.map((item) => (
+                        <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => handleNavClick(item.id)}
+                            className={`${styles.mobileNavLink} ${activeSection === item.id ? styles.active : ''}`}
+                        >
+                            {item.label}
+                        </button>
+                    ))}
                 </div>
             )}
-        </nav>
+        </header>
     );
 }
